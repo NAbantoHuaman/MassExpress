@@ -1,0 +1,13 @@
+{
+  "name": "massexpress-backend",
+  "version": "1.0.0",
+  "description": "Backend API REST para MassExpress (Tiendas Mass - Compañía Hard Discount S.A.C.)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset-db": "node server.js --reset"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

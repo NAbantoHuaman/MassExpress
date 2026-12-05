@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "MassExpress",
+    "slug": "massexpress",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "primaryColor": "#0033A0",
+    "splash": {
+      "backgroundColor": "#0033A0"
+    },
+    "plugins": [
+      "expo-sqlite"
+    ],
+    "android": {
+      "package": "com.nestor1304.massexpress"
+    }
+  }
+}
