@@ -132,7 +132,7 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
     const maxOrderNum = allOrdersList.reduce((max, o) => {
       const num = parseInt(String(o.id || '').replace(/\D/g, ''), 10);
       return Number.isNaN(num) ? max : Math.max(max, num);
-    }, 104);
+    }, 100);
     const nextOrderNumber = maxOrderNum + 1;
     const newOrderId = `MASS-${nextOrderNumber}`;
     const fechaRegistro = obtenerFechaActualFormateada();

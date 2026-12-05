@@ -538,7 +538,7 @@ const server = http.createServer(async (req, res) => {
         const maxNum = state.orders.reduce((mx, o) => {
           const n = parseInt(String(o.id || '').replace(/\D/g, ''), 10);
           return Number.isNaN(n) ? mx : Math.max(mx, n);
-        }, 106);
+        }, 100);
         const nextNum = maxNum + 1;
         const collisionWithOther =
           body.id && state.orders.some(o => o.id === body.id);

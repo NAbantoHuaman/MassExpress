@@ -1,6 +1,6 @@
 // backend/seedData.js
 // Datos semilla multisede sincronizados dinámicamente con src/utils/mockData.js
-// (15 sedes, 59 productos, 8 repartidores, 4 usuarios y 5 órdenes iniciales).
+// (15 sedes, 59 productos, 8 repartidores, 4 usuarios y 0 órdenes iniciales).
 
 const crypto = require('crypto');
 const fs = require('fs');

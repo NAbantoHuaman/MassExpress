@@ -756,6 +756,36 @@ const seedStaffAndStoreOpsV3IfNeeded = async db => {
 };
 
 /**
+ * Limpieza idempotente v4: elimina únicamente los 5 pedidos mock heredados
+ * (MASS-102..MASS-106 con sus fechas fijas de semilla) en instalaciones previas.
+ */
+const cleanupLegacyMockOrdersV4IfNeeded = async db => {
+  const v4Row = await db.getFirstAsync(
+    "SELECT value FROM app_session WHERE key = 'cleaned_mock_orders_v4'"
+  );
+  if (v4Row && v4Row.value === '1') {
+    return;
+  }
+
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(
+      `DELETE FROM orders
+       WHERE id IN ('MASS-102', 'MASS-103', 'MASS-104', 'MASS-105', 'MASS-106')
+         AND fecha_registro IN (
+           '25/11/2026 16:15',
+           '25/11/2026 15:50',
+           '13/10/2026 09:30',
+           '12/10/2026 08:45',
+           '12/10/2026 19:15'
+         )`
+    );
+    await db.runAsync(
+      "INSERT OR REPLACE INTO app_session (key, value) VALUES ('cleaned_mock_orders_v4', '1')"
+    );
+  });
+};
+
+/**
  * Respaldo seguro solo si SQLite fallara al abrirse, manteniendo mockData aislado aquí.
  */
 export const getFallbackAppState = () => ({
@@ -805,6 +835,7 @@ export const initAndLoadAppState = () =>
     await seedInitialDataIfNeeded(db);
     await seedOperationsV2IfNeeded(db);
     await seedStaffAndStoreOpsV3IfNeeded(db);
+    await cleanupLegacyMockOrdersV4IfNeeded(db);
     await db.runAsync(
       "UPDATE users SET nombre = 'Lucía Paredes Soto' WHERE uid = 'u-adm-1' AND nombre LIKE 'Supervisor%'"
     );
