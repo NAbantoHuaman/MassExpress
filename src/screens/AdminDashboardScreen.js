@@ -1,9 +1,3 @@
-// src/screens/AdminDashboardScreen.js
-// Panel Ejecutivo de Supervisión para Administrador de Sede y Jefe de Zona (HU-12):
-// - Control directo de pausa/reanudación por sede en horas críticas (descarga CEDI)
-// - Consolidado en tiempo real de ventas digitales, ticket promedio, modalidades y medios de pago
-// - Monitor en vivo de las últimas órdenes ingresadas y alertas de reposición hacia Inventario
-
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   View,
@@ -29,7 +23,7 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
   const { state, toggleStorePause, refreshOperationalData } = useMass();
   const allOrders = state.allOrders || state.orders || [];
 
-  const [scopeSedeId, setScopeSedeId] = useState('ALL'); // 'ALL' o id de tienda
+  const [scopeSedeId, setScopeSedeId] = useState('ALL');
   const [selectedReason, setSelectedReason] = useState(PAUSE_REASONS[0]);
   const [showAllStores, setShowAllStores] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -123,7 +117,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
 
   return (
     <View style={styles.container}>
-      {/* Cabecera Ejecutiva Zonal */}
       <GradientView colors={GRADIENTS.dark} style={styles.header}>
         <View style={styles.headerTopRow}>
           <View style={{ flex: 1 }}>
@@ -150,7 +143,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
           </TouchableOpacity>
         </View>
 
-        {/* Selector Zonal / Por Sede */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -184,7 +176,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
-        {/* TARJETA 1: KPIs Ejecutivos del Turno */}
         <View style={styles.kpiGrid}>
           <View style={[styles.kpiCard, SHADOWS.card]}>
             <View style={styles.kpiIconRow}>
@@ -228,7 +219,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
           </TouchableOpacity>
         </View>
 
-        {/* TARJETA 2: Control Operativo de Recepción por Sede (HU-12) */}
         <View style={[styles.panelCard, SHADOWS.card]}>
           <View style={styles.panelHeaderRow}>
             <View style={{ flex: 1 }}>
@@ -239,7 +229,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
             </View>
           </View>
 
-          {/* Selector de motivo estándar antes de pausar */}
           <View style={styles.reasonsList}>
             {PAUSE_REASONS.map(reason => {
               const isPicked = selectedReason === reason;
@@ -260,7 +249,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
             })}
           </View>
 
-          {/* Lista de Sedes (prioriza pausadas y con cola activa; expandible a las 15 sedes) */}
           {(() => {
             const allList =
               scopeSedeId === 'ALL'
@@ -348,7 +336,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
           })()}
         </View>
 
-        {/* TARJETA 3: Monitor en Tiempo Real de Últimos Pedidos */}
         <View style={[styles.panelCard, SHADOWS.card]}>
           <View style={styles.panelHeaderRow}>
             <Text style={styles.panelTitle}>Últimos pedidos</Text>
@@ -379,7 +366,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
           })}
         </View>
 
-        {/* TARJETA 4: Distribución por Modalidad y Medio de Pago */}
         <View style={[styles.panelCard, SHADOWS.card]}>
           <Text style={styles.panelTitle}>Cómo compran hoy</Text>
 
@@ -414,7 +400,6 @@ export const AdminDashboardScreen = ({ onOpenOperatorTray, onOpenInventory }) =>
           </View>
         </View>
 
-        {/* TARJETA 5: Alertas de Reposición en Góndola conectadas a Inventario */}
         <View style={[styles.panelCard, SHADOWS.card]}>
           <View style={styles.panelHeaderRow}>
             <Text style={styles.panelTitle}>Productos con poco stock</Text>

@@ -1,7 +1,3 @@
-// src/screens/StaffProfileScreen.js
-// Ficha Corporativa y Gestión de Turno Operativo (Sin tarjetas personales, direcciones de casa ni carrito).
-// Exclusiva para Operario Multifuncional de Sala y Administrador / Jefe de Zona de Tiendas Mass.
-
 import React, { useState, useMemo } from 'react';
 import {
   View,
@@ -39,7 +35,6 @@ export const StaffProfileScreen = ({ onLogout, onNavigateRoute }) => {
   const assignedStore =
     (state.stores || []).find(s => s.id === assignedSedeId) || state.stores?.[0] || null;
 
-  // Modales operativos: edición de ficha corporativa y selector de sede
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [nombreInput, setNombreInput] = useState(user.nombre || '');
   const [dniInput, setDniInput] = useState(user.dni || '');
@@ -125,7 +120,6 @@ export const StaffProfileScreen = ({ onLogout, onNavigateRoute }) => {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
-        {/* Fotocheck Digital Corporativo Tiendas Mass (Cabecera continua sin corte superior) */}
         <GradientView
           colors={isAdmin ? GRADIENTS.dark : GRADIENTS.hero}
           style={styles.credentialHero}>
@@ -179,7 +173,6 @@ export const StaffProfileScreen = ({ onLogout, onNavigateRoute }) => {
           </View>
         </GradientView>
 
-        {/* Indicadores Operativos del Turno en Vivo */}
         <View style={styles.bodyPadding}>
           <View style={[styles.sectionCard, SHADOWS.card]}>
             <View style={styles.sectionHeader}>
@@ -236,7 +229,6 @@ export const StaffProfileScreen = ({ onLogout, onNavigateRoute }) => {
             </View>
           </View>
 
-          {/* Sede Asignada para el Turno */}
           <View style={[styles.sectionCard, SHADOWS.card]}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Tu tienda de turno</Text>
@@ -295,7 +287,6 @@ export const StaffProfileScreen = ({ onLogout, onNavigateRoute }) => {
             </TouchableOpacity>
           </View>
 
-          {/* Facultades Operativas Habilitadas */}
           <View style={[styles.sectionCard, SHADOWS.card]}>
             <Text style={styles.sectionTitle}>Lo que puedes hacer aquí</Text>
             {rolePermissions.map((perm, idx) => (
@@ -308,7 +299,6 @@ export const StaffProfileScreen = ({ onLogout, onNavigateRoute }) => {
             ))}
           </View>
 
-          {/* Cierre de Turno */}
           <PrimaryButton
             label="Cerrar sesión"
             icon="log-out"
@@ -318,7 +308,6 @@ export const StaffProfileScreen = ({ onLogout, onNavigateRoute }) => {
         </View>
       </ScrollView>
 
-      {/* Modal para Editar Datos del Colaborador */}
       <Modal
         visible={editModalVisible}
         transparent
@@ -368,7 +357,6 @@ export const StaffProfileScreen = ({ onLogout, onNavigateRoute }) => {
         </TouchableWithoutFeedback>
       </Modal>
 
-      {/* Modal Selector de Sede Asignada con Buscador */}
       <Modal
         visible={storePickerVisible}
         transparent

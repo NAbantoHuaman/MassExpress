@@ -1,9 +1,3 @@
-// backend/start-public.js
-// Inicia el servidor REST local en el puerto 3000 y abre un túnel público HTTPS
-// automático (cloudflared si está instalado, o ssh localhost.run incluido en Windows)
-// escribiendo la URL resultante en src/services/publicApiUrl.js para que Expo conecte
-// desde cualquier celular o emulador sin depender de IPs ni puertos de red.
-
 const { spawn, execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');

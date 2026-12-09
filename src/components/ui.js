@@ -1,5 +1,3 @@
-// src/components/ui.js
-// Componentes visuales reutilizables (degradados, botones, tarjetas)
 import React, { useMemo, useRef, useState, useCallback } from 'react';
 import {
   View,
@@ -15,11 +13,6 @@ import { MassIcon } from './MassIcon';
 
 let gradientCounter = 0;
 
-/**
- * Fondo degradado basado en react-native-svg compatible con Android Fabric (RN 0.88).
- * Mide el border-box real mediante onLayout (incluyendo padding y crecimiento dinámico
- * de hijos/ScrollViews) y aplica color sólido de respaldo para evitar recortes visuales.
- */
 export const GradientView = ({
   colors = GRADIENTS.hero,
   start = { x: 0, y: 0 },
@@ -72,14 +65,11 @@ export const GradientView = ({
   );
 };
 
-/**
- * Botón principal con micro-animación de escala al presionar.
- */
 export const PrimaryButton = ({
   label,
   onPress,
   icon,
-  variant = 'yellow', // 'yellow' | 'blue' | 'outline' | 'danger'
+  variant = 'yellow',
   loading = false,
   disabled = false,
   style,
@@ -132,9 +122,6 @@ export const PrimaryButton = ({
   );
 };
 
-/**
- * Tarjeta de sección con título opcional.
- */
 export const SectionCard = ({ title, step, right, children, style }) => (
   <View style={[styles.sectionCard, SHADOWS.card, style]}>
     {(title || right) && (
@@ -154,9 +141,6 @@ export const SectionCard = ({ title, step, right, children, style }) => (
   </View>
 );
 
-/**
- * Cabeceras limpias sin decoración geométrica superpuesta.
- */
 export const HeroDecor = () => null;
 
 const styles = StyleSheet.create({

@@ -1,14 +1,7 @@
-// src/components/MassIcon.js
 import React from 'react';
 import Svg, { Path, Circle, Rect, Polyline, Line } from 'react-native-svg';
 import { COLORS } from '../utils/theme';
 
-/**
- * Sistema de íconos vectoriales SVG (trazos estilo Feather).
- * Todos los nombres usados en la app deben existir aquí.
- * Nota: react-native-svg en Android Fabric no siempre hereda stroke/fill desde <Svg>,
- * por eso svgProps va en <Svg> y sp va directamente en cada primitiva hija.
- */
 export const MassIcon = ({ name, size = 20, color = COLORS.massBlue, strokeWidth = 2, fill = 'none', filled = false }) => {
   const svgProps = {
     width: size,

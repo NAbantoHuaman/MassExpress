@@ -1,14 +1,12 @@
-// src/utils/theme.js
-
 export const COLORS = {
-  massBlue: '#0033A0',       // Azul corporativo Tiendas Mass
-  massBlueDark: '#002270',   // Azul profundo para contrastes
+  massBlue: '#0033A0',
+  massBlueDark: '#002270',
   massBlueMid: '#1A4FD1',
-  massBlueLight: '#EFF4FF',  // Fondo suave para elementos seleccionados
-  massYellow: '#FFD100',     // Amarillo identidad Tiendas Mass
+  massBlueLight: '#EFF4FF',
+  massYellow: '#FFD100',
   massYellowDark: '#E5BB00',
   massYellowLight: '#FFF9DB',
-  massRed: '#D90429',        // Rojo corporativo para descuentos y alertas
+  massRed: '#D90429',
   massRedLight: '#FEE2E2',
   yapePurple: '#742384',
   plinCyan: '#00B4D8',

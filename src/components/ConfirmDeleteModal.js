@@ -1,4 +1,3 @@
-// src/components/ConfirmDeleteModal.js
 import React from 'react';
 import { Modal, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { COLORS, SHADOWS } from '../utils/theme';

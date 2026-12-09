@@ -1,8 +1,3 @@
-// src/services/massApi.js
-// Cliente HTTP con descubrimiento paralelo de IP LAN (Expo Go / Emulador Android / Localhost),
-// sincronización en vivo hacia el Backend API REST (Node.js)
-// y respaldo hacia SQLite local (expo-sqlite) cuando opera sin servidor.
-
 import { Platform, NativeModules } from 'react-native';
 import { PUBLIC_API_URL } from './publicApiUrl';
 
@@ -52,7 +47,6 @@ const detectCandidateUrls = () => {
     }
   } catch (_) {}
 
-  // Respaldo de red local LAN donde corre Node.js cuando Metro Bridgeless oculta scriptURL
   pushHost('192.168.1.46');
 
   if (Platform.OS === 'android') {
@@ -101,7 +95,7 @@ export const setAuthToken = token => {
   authToken = token || null;
 };
 
-const fetchFromBase = async (baseUrl, path, options = {}, timeoutMs = 6000) => {
+const fetchFromBase = async (baseUrl, path, options = {}, timeoutMs = 15000) => {
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
 
@@ -136,14 +130,18 @@ const fetchFromBase = async (baseUrl, path, options = {}, timeoutMs = 6000) => {
   }
 };
 
-const fetchWithTimeout = async (path, options = {}, timeoutMs = 6000) =>
+const fetchWithTimeout = async (path, options = {}, timeoutMs = 15000) =>
   fetchFromBase(apiBaseUrl, path, options, timeoutMs);
 
 export const apiCheckHealth = async () => {
-  // Si ya hay conexión validada o URL manual configurada, comprobar primero esa base activa
   if (hasDiscoveredHealthy || manualOverride) {
     try {
-      const current = await fetchFromBase(apiBaseUrl, '/health', { method: 'GET' }, 3000);
+      const current = await fetchFromBase(
+        apiBaseUrl,
+        '/health',
+        { method: 'GET' },
+        apiBaseUrl.startsWith('https://') ? 15000 : 3000
+      );
       if (current?.ok) {
         hasDiscoveredHealthy = true;
         return true;
@@ -156,7 +154,6 @@ export const apiCheckHealth = async () => {
     }
   }
 
-  // Sondear todos los candidatos en paralelo; el más rápido (LAN/emulador o Cloudflare) gana
   const candidates = detectCandidateUrls();
   if (candidates.length === 0) {
     hasDiscoveredHealthy = false;
@@ -166,7 +163,12 @@ export const apiCheckHealth = async () => {
   try {
     const winner = await Promise.any(
       candidates.map(async candidate => {
-        const probe = await fetchFromBase(candidate, '/health', { method: 'GET' }, 3500);
+        const probe = await fetchFromBase(
+          candidate,
+          '/health',
+          { method: 'GET' },
+          candidate.startsWith('https://') ? 15000 : 3000
+        );
         if (probe?.ok) return candidate;
         throw new Error('unhealthy');
       })
@@ -197,7 +199,7 @@ export const apiSyncState = async (sedeId, sinceRev = null) => {
   }
   params.push(`_t=${Date.now()}`);
   const qs = `?${params.join('&')}`;
-  return fetchWithTimeout(`/sync${qs}`, { method: 'GET' }, 8000);
+  return fetchWithTimeout(`/sync${qs}`, { method: 'GET' }, 15000);
 };
 
 export const apiLogin = async ({ telefono, password }) =>

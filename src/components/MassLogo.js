@@ -1,4 +1,3 @@
-// src/components/MassLogo.js
 import React from 'react';
 import Svg, { Defs, LinearGradient, Stop, Rect, Text as SvgText } from 'react-native-svg';
 

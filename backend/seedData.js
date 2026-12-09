@@ -1,7 +1,3 @@
-// backend/seedData.js
-// Datos semilla multisede sincronizados dinámicamente con src/utils/mockData.js
-// (15 sedes, 59 productos, 8 repartidores, 4 usuarios y 0 órdenes iniciales).
-
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -26,7 +22,6 @@ function loadFrontendMockCatalog() {
   const mockPath = path.join(__dirname, '..', 'src', 'utils', 'mockData.js');
   const raw = fs.readFileSync(mockPath, 'utf8');
 
-  // Transformar imports/exports ES a variables en contexto aislado VM
   const transformed = raw
     .replace(
       /import\s*\{[^}]+\}\s*from\s*['"][^'"]+OrderModel['"];?/,

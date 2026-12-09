@@ -1,4 +1,3 @@
-// src/screens/LoginScreen.js
 import React, { useState } from 'react';
 import {
   View,
@@ -22,15 +21,13 @@ import { GradientView, PrimaryButton } from '../components/ui';
 
 export const LoginScreen = ({ onLoginSuccess }) => {
   const { state, loginUser, registerUser } = useMass();
-  const [tab, setTab] = useState('login'); // 'login' | 'register'
-  const [regStep, setRegStep] = useState(1); // 1 | 2
+  const [tab, setTab] = useState('login');
+  const [regStep, setRegStep] = useState(1);
 
-  // Formulario Login
   const [telefono, setTelefono] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  // Formulario Registro
   const [regNombre, setRegNombre] = useState('');
   const [regTelefono, setRegTelefono] = useState('');
   const [regDni, setRegDni] = useState('');
@@ -165,13 +162,11 @@ export const LoginScreen = ({ onLoginSuccess }) => {
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           bounces={false}>
-        {/* Cabecera Tiendas Mass */}
         <GradientView colors={GRADIENTS.hero} style={styles.brandHero}>
           <MassLogo size="lg" />
           <Text style={styles.heroSubtitle}>Precios bajos cerca de ti</Text>
         </GradientView>
 
-        {/* Tarjeta de Formulario con Pestañas Login / Registro */}
         <View style={styles.formSheet}>
           <View style={styles.tabBar}>
             <TouchableOpacity
@@ -201,14 +196,12 @@ export const LoginScreen = ({ onLoginSuccess }) => {
           </View>
 
           {tab === 'login' ? (
-            /* Vista de Inicio de Sesión */
             <View>
               <Text style={styles.formTitle}>Bienvenido</Text>
               <Text style={styles.formSubtitle}>
                 Ingresa con tu número de celular y contraseña.
               </Text>
 
-              {/* Input Teléfono */}
               <View style={styles.fieldGroup}>
                 <Text style={styles.label}>Número de celular</Text>
                 <View style={[styles.inputWrapper, errors.telefono && styles.inputErrorBorder]}>
@@ -231,7 +224,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
                 )}
               </View>
 
-              {/* Input Contraseña */}
               <View style={styles.fieldGroup}>
                 <Text style={styles.label}>Contraseña</Text>
                 <View style={[styles.inputWrapper, errors.password && styles.inputErrorBorder]}>
@@ -269,7 +261,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
                 style={{ marginTop: 14 }}
               />
 
-              {/* Accesos rápidos por perfil */}
               <View style={styles.demoBox}>
                 <Text style={styles.demoTitle}>Ingresar rápido como:</Text>
                 <View style={styles.demoPillsRow}>
@@ -295,7 +286,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
               </View>
             </View>
           ) : (
-            /* Vista de Registro en 2 Pasos */
             <View>
               <Text style={styles.formTitle}>Crear cuenta</Text>
               <Text style={styles.formSubtitle}>
@@ -316,7 +306,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
 
               {regStep === 1 ? (
                 <View>
-                  {/* Nombre y Apellidos */}
                   <View style={styles.fieldGroup}>
                     <Text style={styles.label}>Nombre completo</Text>
                     <View style={[styles.inputWrapper, errors.nombre && styles.inputErrorBorder]}>
@@ -337,7 +326,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
                     )}
                   </View>
 
-                  {/* Celular */}
                   <View style={styles.fieldGroup}>
                     <Text style={styles.label}>Celular (9 dígitos)</Text>
                     <View style={[styles.inputWrapper, errors.telefono && styles.inputErrorBorder]}>
@@ -360,7 +348,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
                     )}
                   </View>
 
-                  {/* DNI */}
                   <View style={styles.fieldGroup}>
                     <Text style={styles.label}>DNI (8 dígitos)</Text>
                     <View style={[styles.inputWrapper, errors.dni && styles.inputErrorBorder]}>
@@ -393,7 +380,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
                 </View>
               ) : (
                 <View>
-                  {/* Dirección */}
                   <View style={styles.fieldGroup}>
                     <Text style={styles.label}>Dirección y referencia</Text>
                     <View style={[styles.inputWrapper, errors.direccion && styles.inputErrorBorder]}>
@@ -414,7 +400,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
                     )}
                   </View>
 
-                  {/* Contraseña */}
                   <View style={styles.fieldGroup}>
                     <Text style={styles.label}>Contraseña</Text>
                     <View style={[styles.inputWrapper, errors.password && styles.inputErrorBorder]}>
@@ -445,7 +430,6 @@ export const LoginScreen = ({ onLoginSuccess }) => {
                     )}
                   </View>
 
-                  {/* Confirmar Contraseña */}
                   <View style={styles.fieldGroup}>
                     <Text style={styles.label}>Confirmar contraseña</Text>
                     <View style={[styles.inputWrapper, errors.confirmPassword && styles.inputErrorBorder]}>

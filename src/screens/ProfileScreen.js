@@ -1,4 +1,3 @@
-// src/screens/ProfileScreen.js
 import React, { useState, useMemo } from 'react';
 import {
   View,
@@ -23,7 +22,6 @@ export const ProfileScreen = ({ onLogout }) => {
   const { state, logoutUser, updateUserProfile, updateUserLocation, addUserAddress } = useMass();
   const preferredPayment = state.user?.metodoPagoPreferido || PAYMENT_METHODS.YAPE;
 
-  // Estados del modal de edición de credenciales
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [nombre, setNombre] = useState(state.user?.nombre || '');
   const [telefono, setTelefono] = useState(state.user?.telefono || '');
@@ -32,7 +30,6 @@ export const ProfileScreen = ({ onLogout }) => {
   const [password, setPassword] = useState(state.user?.password || '');
   const [saveToast, setSaveToast] = useState(false);
 
-  // Estados para añadir nueva dirección
   const [addAddressModalVisible, setAddAddressModalVisible] = useState(false);
   const [newEtiqueta, setNewEtiqueta] = useState('Casa');
   const [newDireccion, setNewDireccion] = useState('');
@@ -120,7 +117,6 @@ export const ProfileScreen = ({ onLogout }) => {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
-        {/* Cabecera Hero limpia */}
         <GradientView colors={GRADIENTS.hero} style={styles.hero}>
           <View style={[styles.avatar, SHADOWS.card]}>
             <Text style={styles.avatarInitials}>{initials}</Text>
@@ -141,7 +137,6 @@ export const ProfileScreen = ({ onLogout }) => {
         </GradientView>
 
         <View style={styles.content}>
-          {/* Tarjeta de Métricas Dinámicas de Compra y Ahorro */}
           <View style={[styles.statsCard, SHADOWS.card]}>
             <View style={styles.statBox}>
               <Text style={styles.statValue}>{userMetrics.ordersCount}</Text>
@@ -161,7 +156,6 @@ export const ProfileScreen = ({ onLogout }) => {
             </View>
           </View>
 
-          {/* Sección de Direcciones Guardadas */}
           <View style={[styles.infoCard, SHADOWS.card]}>
             <View style={styles.sectionHeaderRow}>
               <Text style={styles.cardSectionTitle}>Mis direcciones de entrega</Text>
@@ -236,7 +230,6 @@ export const ProfileScreen = ({ onLogout }) => {
             )}
           </View>
 
-          {/* Sección de Métodos de Pago Interactiva */}
           <View style={[styles.infoCard, SHADOWS.card]}>
             <Text style={styles.cardSectionTitle}>Método de pago predeterminado</Text>
 
@@ -284,7 +277,6 @@ export const ProfileScreen = ({ onLogout }) => {
             })}
           </View>
 
-          {/* Información de Sede Tiendas Mass */}
           <View style={[styles.infoCard, SHADOWS.card]}>
             <Text style={styles.cardSectionTitle}>Mi tienda Mass</Text>
 
@@ -304,7 +296,6 @@ export const ProfileScreen = ({ onLogout }) => {
             </View>
           </View>
 
-          {/* Soporte y Seguridad */}
           <View style={[styles.infoCard, SHADOWS.card]}>
             <Text style={styles.cardSectionTitle}>Ayuda y soporte</Text>
 
@@ -335,7 +326,6 @@ export const ProfileScreen = ({ onLogout }) => {
             </TouchableOpacity>
           </View>
 
-          {/* Botón discreto de Cierre de Sesión */}
           <TouchableOpacity style={styles.logoutBtn} activeOpacity={0.8} onPress={handleSignOut}>
             <MassIcon name="log-out" size={16} color={COLORS.massRed} />
             <Text style={styles.logoutText}>Cerrar sesión</Text>
@@ -343,7 +333,6 @@ export const ProfileScreen = ({ onLogout }) => {
         </View>
       </ScrollView>
 
-      {/* Modal para Editar Datos y Credenciales */}
       <Modal
         visible={editModalVisible}
         transparent
@@ -436,7 +425,6 @@ export const ProfileScreen = ({ onLogout }) => {
         </TouchableWithoutFeedback>
       </Modal>
 
-      {/* Modal para Añadir Nueva Dirección */}
       <Modal
         visible={addAddressModalVisible}
         transparent

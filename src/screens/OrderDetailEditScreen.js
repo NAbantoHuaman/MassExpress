@@ -1,4 +1,3 @@
-// src/screens/OrderDetailEditScreen.js
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -43,7 +42,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
   const [confirmingDelivery, setConfirmingDelivery] = useState(false);
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
 
-  // Modal de Edición de Orden (CRUD Update)
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [editTelefono, setEditTelefono] = useState(order?.telefono || '');
   const [editDescripcion, setEditDescripcion] = useState(order?.descripcion || '');
@@ -81,7 +79,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
       ? (state.drivers || []).find(d => d.id === order.driverId) || null
       : null;
 
-  // Callback cuando la moto llega en el mapa: avisa al cliente que dicte su PIN de 4 dígitos (no cierra sin PIN)
   const handleMotorizadoArrived = () => {
     if (!isPickup && estado === ORDER_STATUS.EN_ATENCION && !driverAtDoor) {
       setDriverAtDoor(true);
@@ -89,7 +86,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
     }
   };
 
-  // Cierre de entrega Delivery desde el cliente al dictar su clave de 4 dígitos al motorizado
   const handleClientConfirmDelivery = async () => {
     if (confirmingDelivery || isPickup || estado !== ORDER_STATUS.EN_ATENCION) return;
     setConfirmingDelivery(true);
@@ -149,7 +145,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
     cancelOrder(order.id);
   };
 
-  // Stepper progresivo adaptado a Delivery Express o Recojo en Tienda
   const steps = [
     { id: ORDER_STATUS.PENDIENTE, label: 'En preparación', icon: 'package' },
     {
@@ -171,7 +166,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
 
   return (
     <View style={styles.container}>
-      {/* Cabecera Superior */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.iconBtn} onPress={onBackList}>
           <MassIcon name="arrow-left" size={18} color={COLORS.massBlue} />
@@ -188,7 +182,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
-        {/* Mapa OpenStreetMap ancho completo */}
         <RealLeafletMap
           mode="tracking"
           flat={true}
@@ -200,9 +193,7 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
           onArrived={handleMotorizadoArrived}
         />
 
-        {/* Panel redondeado sobre el borde inferior del mapa */}
         <View style={styles.detailSheet}>
-          {/* Banner en Vivo Conectado con la Bandeja del Operario */}
           {estado === ORDER_STATUS.PENDIENTE && (
             <View style={[styles.prepCard, SHADOWS.card]}>
               <View style={styles.prepIconCircle}>
@@ -311,7 +302,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
             </View>
           )}
 
-          {/* Barra de Progreso del Pedido (Stepper) */}
         <View style={[styles.card, SHADOWS.card]}>
           <View style={styles.stepperHeaderRow}>
             <Text style={styles.sectionTitle}>
@@ -383,7 +373,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
           )}
         </View>
 
-        {/* Información del Despacho / Ventanilla de Recojo */}
         <View style={[styles.card, SHADOWS.card]}>
           <View style={styles.driverRow}>
             <View style={styles.driverAvatar}>
@@ -423,7 +412,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
           </View>
         </View>
 
-        {/* Datos Registrados por el Cliente + Botón Editar */}
         <View style={[styles.card, SHADOWS.card]}>
           <View style={styles.stepperHeaderRow}>
             <Text style={styles.sectionTitle}>Datos de entrega</Text>
@@ -474,7 +462,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
           )}
         </View>
 
-        {/* Resumen de Productos Comprados */}
         <View style={[styles.card, SHADOWS.card]}>
           <Text style={styles.sectionTitle}>Productos del pedido</Text>
           {order.items?.map((item, idx) => (
@@ -540,7 +527,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
           )}
         </View>
 
-        {/* Botón Volver a Pedir solo si el pedido ya finalizó o fue cancelado */}
         {onReorder &&
           (estado === ORDER_STATUS.FINALIZADO || estado === ORDER_STATUS.CANCELADO) && (
             <PrimaryButton
@@ -551,7 +537,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
             />
           )}
 
-        {/* Botón de Cancelación Natural si aún no ha finalizado ni cancelado */}
         {estado !== ORDER_STATUS.FINALIZADO && estado !== ORDER_STATUS.CANCELADO && (
           <TouchableOpacity
             style={styles.cancelLink}
@@ -563,7 +548,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
         </View>
       </ScrollView>
 
-      {/* Modal para Editar Entrega */}
       <Modal
         visible={editModalVisible}
         transparent
@@ -646,7 +630,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
         </TouchableWithoutFeedback>
       </Modal>
 
-      {/* Modal de Llegada de la Moto (Requiere validación de PIN de 4 dígitos) */}
       <Modal
         visible={arrivalModalVisible}
         transparent
@@ -683,7 +666,6 @@ export const OrderDetailEditScreen = ({ orderId, onBackList, onReorder }) => {
         </View>
       </Modal>
 
-      {/* Modal para Cancelar Pedido */}
       <ConfirmDeleteModal
         visible={deleteModalVisible}
         orderId={order.id}

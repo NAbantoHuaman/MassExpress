@@ -1,4 +1,3 @@
-// src/context/massReducer.js
 import { ORDER_STATUS, obtenerFechaActualFormateada } from '../models/OrderModel';
 
 export const ACTIONS = {
@@ -482,7 +481,6 @@ export const massReducer = (state, action) => {
           };
         });
 
-        // Preservar cualquier pedido creado localmente mientras se termina de subir
         const localOnly = (state.orders || []).filter(o => !remoteIds.has(o.id));
         nextOrders = [...localOnly, ...mergedRemote].sort((a, b) => {
           const na = parseInt(String(a.id || '').replace(/\D/g, ''), 10) || 0;

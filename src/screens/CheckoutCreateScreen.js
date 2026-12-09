@@ -1,4 +1,3 @@
-// src/screens/CheckoutCreateScreen.js
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -76,14 +75,12 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
     state.user?.direcciones?.find(d => d.esPrincipal)?.id || state.user?.direcciones?.[0]?.id || null
   );
 
-  // Modales
   const [mapPickerVisible, setMapPickerVisible] = useState(false);
   const [showStoreMap, setShowStoreMap] = useState(false);
   const [errors, setErrors] = useState({});
 
-  // Animación de checkout
   const [checkoutModalVisible, setCheckoutModalVisible] = useState(false);
-  const [checkoutPhase, setCheckoutPhase] = useState('processing'); // 'processing' | 'verifying' | 'approved'
+  const [checkoutPhase, setCheckoutPhase] = useState('processing');
   const [pendingOrder, setPendingOrder] = useState(null);
 
   const isPickup = tipoServicio === SERVICE_TYPES.PICKUP;
@@ -91,14 +88,12 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
   const costoEnvio = isPickup ? 0.0 : storeDeliveryFee;
   const totalPagar = cartSummary.subtotal + costoEnvio;
 
-  // Manejo de cambio de pin dinámico
   const handlePickCoordinates = coords => {
     if (coords && coords.lat && coords.lng) {
       setHomeCoords(coords);
     }
   };
 
-  // Iniciar flujo de pago con animación
   const handleStartPayment = () => {
     if (state.selectedStore?.pausada) {
       setErrors({
@@ -201,21 +196,17 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
     setCheckoutModalVisible(true);
   };
 
-  // Efecto que controla las fases de animación del pago
   useEffect(() => {
     if (!checkoutModalVisible || !pendingOrder) return;
 
-    // Fase 1: Procesando pago (0 a 1100ms)
     const timer1 = setTimeout(() => {
       setCheckoutPhase('verifying');
     }, 1100);
 
-    // Fase 2: Verificando tienda y stock (1100 a 2200ms)
     const timer2 = setTimeout(() => {
       setCheckoutPhase('approved');
     }, 2200);
 
-    // Fase 3: Aprobado -> registrar y navegar a seguimiento (3200ms)
     const timer3 = setTimeout(() => {
       if (pendingOrder.tipoServicio !== SERVICE_TYPES.PICKUP) {
         updateUserLocation({ coords: homeCoords });
@@ -235,7 +226,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
 
   return (
     <View style={styles.container}>
-      {/* Cabecera */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={onBackCatalog}>
           <MassIcon name="arrow-left" size={18} color={COLORS.massBlue} />
@@ -293,7 +283,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
           </View>
         )}
 
-        {/* 1. Tipo de entrega */}
         <View style={[styles.sectionCard, SHADOWS.card]}>
           <Text style={styles.sectionLabel}>Tipo de entrega</Text>
           <View style={styles.rowGap}>
@@ -318,7 +307,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
           </View>
         </View>
 
-        {/* 2. Dirección de entrega o Tienda para recojo */}
         {tipoServicio === SERVICE_TYPES.PICKUP ? (
           <View style={[styles.sectionCard, SHADOWS.card]}>
             <View style={styles.mapHeaderRow}>
@@ -331,7 +319,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
               Elige tu tienda más cercana:
             </Text>
 
-            {/* Lista interactiva de tiendas Mass por proximidad */}
             <View style={styles.storeListContainer}>
               {storesByDistance.slice(0, 6).map(store => {
                 const isSelected = state.selectedStore?.id === store.id;
@@ -412,7 +399,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
               })}
             </View>
 
-            {/* Botón para ver mapa de la tienda elegida */}
             <TouchableOpacity
               style={styles.openMapBtn}
               onPress={() => setShowStoreMap(!showStoreMap)}>
@@ -436,7 +422,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
             )}
           </View>
         ) : (
-          /* MODO DELIVERY CON MAPA INTERACTIVO Y BOTÓN DE AMPLIAR */
           <View style={[styles.sectionCard, SHADOWS.card]}>
             <View style={styles.mapHeaderRow}>
               <Text style={styles.sectionLabel}>Dirección de entrega</Text>
@@ -448,7 +433,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
               </TouchableOpacity>
             </View>
 
-            {/* Selector Rápido de Direcciones Guardadas del Usuario */}
             {state.user?.direcciones && state.user.direcciones.length > 0 && (
               <View style={styles.addressPillRow}>
                 <Text style={styles.addressPillLabel}>Direcciones guardadas</Text>
@@ -518,7 +502,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
           </View>
         )}
 
-        {/* 3. Datos de contacto y referencia */}
         <View style={[styles.sectionCard, SHADOWS.card]}>
           <View style={styles.mapHeaderRow}>
             <Text style={[styles.sectionLabel, { marginBottom: 0 }]}>
@@ -633,7 +616,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
           )}
         </View>
 
-        {/* 4. Método de Pago */}
         <View style={[styles.sectionCard, SHADOWS.card]}>
           <Text style={styles.sectionLabel}>Método de pago</Text>
           <View style={styles.rowGap}>
@@ -670,7 +652,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
           </View>
         </View>
 
-        {/* 5. Resumen del Pedido con Controles Interactivos */}
         <View style={[styles.sectionCard, SHADOWS.card]}>
           <View style={styles.mapHeaderRow}>
             <Text style={styles.sectionLabel}>
@@ -750,7 +731,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
       </ScrollView>
       )}
 
-      {/* Barra fija inferior de Pago */}
       {cartSummary.totalCount > 0 && (
         <View style={[styles.stickyPayFooter, SHADOWS.floating]}>
           <View>
@@ -767,16 +747,12 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
         </View>
       )}
 
-      {/* ============================================================ */}
-      {/* MODAL 1: MAPA COMPLETO PARA MOVER PIN DINÁMICAMENTE */}
-      {/* ============================================================ */}
       <Modal
         visible={mapPickerVisible}
         animationType="slide"
         transparent={false}
         onRequestClose={() => setMapPickerVisible(false)}>
         <View style={styles.mapModalContainer}>
-          {/* Cabecera del Modal */}
           <View
             style={[
               styles.mapModalHeader,
@@ -795,7 +771,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
             </TouchableOpacity>
           </View>
 
-          {/* Mapa en altura extendida */}
           <View style={styles.mapModalBody}>
             <RealLeafletMap
               mode="picker"
@@ -814,7 +789,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
             />
           </View>
 
-          {/* Barra inferior de confirmación */}
           <View
             style={[
               styles.mapModalFooter,
@@ -841,9 +815,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
         </View>
       </Modal>
 
-      {/* ============================================================ */}
-      {/* MODAL 2: ANIMACIÓN DE CHECKOUT Y PROCESAMIENTO DE PAGO */}
-      {/* ============================================================ */}
       <Modal
         visible={checkoutModalVisible}
         transparent={true}
@@ -851,7 +822,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
         onRequestClose={() => {}}>
         <View style={styles.checkoutOverlay}>
           <View style={[styles.checkoutCard, SHADOWS.card]}>
-            {/* Indicador de Fases */}
             <View style={styles.phaseIndicatorRow}>
               <View
                 style={[
@@ -890,7 +860,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
               />
             </View>
 
-            {/* FASE 1: Procesando Pago */}
             {checkoutPhase === 'processing' && (
               <View style={styles.phaseContent}>
                 <View style={styles.checkoutIconCircle}>
@@ -906,7 +875,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
               </View>
             )}
 
-            {/* FASE 2: Verificando Pedido */}
             {checkoutPhase === 'verifying' && (
               <View style={styles.phaseContent}>
                 <View style={[styles.checkoutIconCircle, { backgroundColor: '#FEF08A' }]}>
@@ -924,7 +892,6 @@ export const CheckoutCreateScreen = ({ onOrderCreated, onBackCatalog }) => {
               </View>
             )}
 
-            {/* FASE 3: Aprobado */}
             {checkoutPhase === 'approved' && (
               <View style={styles.phaseContent}>
                 <View style={[styles.checkoutIconCircle, { backgroundColor: '#DCFCE7' }]}>
@@ -1468,7 +1435,6 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
   },
 
-  // Estilos del Modal de Mapa Completo
   mapModalContainer: {
     flex: 1,
     backgroundColor: COLORS.surface,
@@ -1551,7 +1517,6 @@ const styles = StyleSheet.create({
     color: COLORS.massBlue,
   },
 
-  // Estilos del Modal de Animación de Pago
   checkoutOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 24, 76, 0.72)',

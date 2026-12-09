@@ -1,7 +1,3 @@
-// backend/server.js
-// Servidor Backend API REST de MassExpress (Node.js HTTP + JWT HS256 + Bloqueo Transaccional ACID)
-// Corre sin requerir instalación externa: `node backend/server.js`
-
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -15,9 +11,6 @@ const JWT_SECRET = process.env.JWT_SECRET || 'massexpress-jwt-secret-idat-2026';
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'mass_server_db.json');
 
-// =============================================================================
-// Persistencia transaccional serializada (equivalente en memoria/disco a ROWLOCK)
-// =============================================================================
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
@@ -50,7 +43,7 @@ function runAcidTransaction(workFn) {
       fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), 'utf8');
       return result;
     } catch (err) {
-      db = snapshot; // ROLLBACK íntegro ante cualquier excepción
+      db = snapshot;
       throw err;
     }
   });
@@ -58,9 +51,6 @@ function runAcidTransaction(workFn) {
   return next;
 }
 
-// =============================================================================
-// Utilidades JWT (RFC 7519 HS256), Haversine y Formato de Fechas
-// =============================================================================
 function base64UrlEncode(input) {
   return Buffer.from(input)
     .toString('base64')
@@ -178,9 +168,6 @@ function getAuthPayload(req) {
   return verifyJwt(auth.slice(7).trim());
 }
 
-// =============================================================================
-// Enrutador Principal API REST
-// =============================================================================
 const server = http.createServer(async (req, res) => {
   const startHr = process.hrtime.bigint();
 
@@ -195,7 +182,6 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' || req.method === 'PUT') {
       console.log(`[API ${req.method}] ${pathname}`);
     }
-    // 1. GET /api/health
     if (req.method === 'GET' && pathname === '/api/health') {
       return sendJson(
         res,
@@ -212,7 +198,6 @@ const server = http.createServer(async (req, res) => {
       );
     }
 
-    // 1b. GET /api/sync (Instantánea ligera incremental para sincronizar Cliente, Operario y Admin)
     if (req.method === 'GET' && pathname === '/api/sync') {
       const sedeId = parsedUrl.searchParams.get('sedeId') || 'store-caj-1';
       const sinceRevParam = parsedUrl.searchParams.get('sinceRev');
@@ -245,7 +230,6 @@ const server = http.createServer(async (req, res) => {
       );
     }
 
-    // 2. POST /api/auth/register
     if (req.method === 'POST' && pathname === '/api/auth/register') {
       const body = await parseJsonBody(req);
       const telefono = String(body.telefono || '').trim();
@@ -286,7 +270,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 201, { ok: true, token, user: sanitizeUser(result) }, startHr);
     }
 
-    // 3. POST /api/auth/login
     if (req.method === 'POST' && pathname === '/api/auth/login') {
       const body = await parseJsonBody(req);
       const telefono = String(body.telefono || '').trim();
@@ -306,7 +289,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, token, user: sanitizeUser(found) }, startHr);
     }
 
-    // 4. GET /api/sedes/cercanas?lat=...&lng=...
     if (req.method === 'GET' && pathname === '/api/sedes/cercanas') {
       const lat = Number(parsedUrl.searchParams.get('lat') ?? -7.1558);
       const lng = Number(parsedUrl.searchParams.get('lng') ?? -78.5108);
@@ -320,7 +302,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, total: sedes.length, sedes }, startHr);
     }
 
-    // 5. PUT /api/sedes/:idSede/estado (Pausar / Reanudar recepción - Administrador)
     const matchSedeEstado = pathname.match(/^\/api\/sedes\/([^/]+)\/estado$/);
     if (req.method === 'PUT' && matchSedeEstado) {
       const idSede = decodeURIComponent(matchSedeEstado[1]);
@@ -354,7 +335,6 @@ const server = http.createServer(async (req, res) => {
       );
     }
 
-    // 6. GET /api/inventario/:idSede
     const matchInv = pathname.match(/^\/api\/inventario\/([^/]+)$/);
     if (req.method === 'GET' && matchInv) {
       const idSede = decodeURIComponent(matchInv[1]);
@@ -371,7 +351,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, sede: store, productos }, startHr);
     }
 
-    // 6b. PUT /api/inventario/:idSede/:idProducto (Ajuste operativo: reposición jaba, merma o conteo físico)
     const matchInvUpdate = pathname.match(/^\/api\/inventario\/([^/]+)\/([^/]+)$/);
     if (req.method === 'PUT' && matchInvUpdate) {
       const idSede = decodeURIComponent(matchInvUpdate[1]);
@@ -423,7 +402,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, ...result }, startHr);
     }
 
-    // 7. GET /api/pedidos (filtrable por sedeId y estado)
     if (req.method === 'GET' && pathname === '/api/pedidos') {
       const sedeId = parsedUrl.searchParams.get('sedeId');
       const estado = parsedUrl.searchParams.get('estado');
@@ -437,7 +415,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, total: list.length, pedidos: list }, startHr);
     }
 
-    // 8. POST /api/pedidos/procesar (Transacción ACID con validación de sede activa y stock)
     if (req.method === 'POST' && pathname === '/api/pedidos/procesar') {
       const body = await parseJsonBody(req);
       const authUser = getAuthPayload(req);
@@ -485,7 +462,6 @@ const server = http.createServer(async (req, res) => {
         }
         const sedeInv = state.inventoryByStore[idSede];
 
-        // 1) Bloqueo y verificación de existencias antes de modificar ninguna fila
         const isAlreadyDelivered = body.estado === 'FINALIZADO';
         for (const it of items) {
           const prod = state.products.find(p => p.id === it.id);
@@ -505,7 +481,6 @@ const server = http.createServer(async (req, res) => {
           }
         }
 
-        // 2) Descuento inmediato ACID por sede (sin doble descuento en órdenes históricas finalizadas)
         let subtotal = 0;
         const normalizedItems = items.map(it => {
           const prod = state.products.find(p => p.id === it.id);
@@ -620,7 +595,6 @@ const server = http.createServer(async (req, res) => {
       );
     }
 
-    // 9. PUT /api/pedidos/:id/alistamiento (Checklist de góndola y pase a Listo/En Atención)
     const matchPick = pathname.match(/^\/api\/pedidos\/([^/]+)\/alistamiento$/);
     if (req.method === 'PUT' && matchPick) {
       const orderId = decodeURIComponent(matchPick[1]);
@@ -657,7 +631,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, pedido: updated }, startHr);
     }
 
-    // 10. PUT /api/pedidos/:id/entregar (Validación estricta del PIN de 4 dígitos)
     const matchDeliver = pathname.match(/^\/api\/pedidos\/([^/]+)\/entregar$/);
     if (req.method === 'PUT' && matchDeliver) {
       const orderId = decodeURIComponent(matchDeliver[1]);
@@ -711,7 +684,6 @@ const server = http.createServer(async (req, res) => {
       );
     }
 
-    // 10b. PUT /api/pedidos/:id (Actualización de contacto/referencia o cancelación por el cliente)
     const matchOrderPatch = pathname.match(/^\/api\/pedidos\/([^/]+)$/);
     if (req.method === 'PUT' && matchOrderPatch) {
       const orderId = decodeURIComponent(matchOrderPatch[1]);
@@ -734,7 +706,6 @@ const server = http.createServer(async (req, res) => {
           if (ord.payment) {
             ord.payment.estado = 'REEMBOLSADO';
           }
-          // Reintegrar stock reservado a la sede
           const sedeInv = state.inventoryByStore[ord.sedeId] || {};
           (ord.items || []).forEach(it => {
             const prod = state.products.find(p => p.id === it.id);
@@ -758,7 +729,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, pedido: patched }, startHr);
     }
 
-    // 11. GET /api/reportes/resumen-dia?sedeId=...
     if (req.method === 'GET' && pathname === '/api/reportes/resumen-dia') {
       const sedeId = parsedUrl.searchParams.get('sedeId');
       const scopedOrders = sedeId

@@ -1,15 +1,12 @@
-// src/utils/mockData.js
 import { ORDER_STATUS, SERVICE_TYPES, PRIORITY_LEVELS, PAYMENT_METHODS } from '../models/OrderModel';
 
 export const MASS_STORES = [
-  // CAJAMARCA
   { id: 'store-caj-1', nombre: 'Mass Jr. Del Comercio', direccion: 'Jr. Del Comercio 680, Cercado de Cajamarca', ciudad: 'Cajamarca', lat: -7.1592, lng: -78.5146, tiempoEstimado: '12 - 15 min', stockDisponibilidad: '99%', horario: '7:00 am - 10:00 pm', costoEnvio: 2.50 },
   { id: 'store-caj-2', nombre: 'Mass Av. Hoyos Rubio', direccion: 'Av. Hoyos Rubio 1050, Urb. Horacio Zeballos', ciudad: 'Cajamarca', lat: -7.1475, lng: -78.5042, tiempoEstimado: '15 - 20 min', stockDisponibilidad: '96%', horario: '7:00 am - 10:00 pm', costoEnvio: 2.50 },
   { id: 'store-caj-3', nombre: 'Mass Av. Perú', direccion: 'Av. Perú 820, Barrio San Sebastián', ciudad: 'Cajamarca', lat: -7.1638, lng: -78.5210, tiempoEstimado: '18 - 22 min', stockDisponibilidad: '95%', horario: '7:00 am - 9:30 pm', costoEnvio: 2.50 },
   { id: 'store-caj-4', nombre: 'Mass Av. Atahualpa', direccion: 'Av. Atahualpa 345, Barrio La Merced', ciudad: 'Cajamarca', lat: -7.1668, lng: -78.5038, tiempoEstimado: '15 - 18 min', stockDisponibilidad: '97%', horario: '7:00 am - 10:00 pm', costoEnvio: 2.50 },
   { id: 'store-caj-5', nombre: 'Mass Jr. Amalia Puga', direccion: 'Jr. Amalia Puga 912, Cercado', ciudad: 'Cajamarca', lat: -7.1555, lng: -78.5195, tiempoEstimado: '10 - 14 min', stockDisponibilidad: '98%', horario: '7:00 am - 10:00 pm', costoEnvio: 2.50 },
   { id: 'store-caj-6', nombre: 'Mass Baños del Inca', direccion: 'Av. Manco Cápac 520, Los Baños del Inca', ciudad: 'Cajamarca', lat: -7.1625, lng: -78.4660, tiempoEstimado: '25 - 30 min', stockDisponibilidad: '94%', horario: '7:30 am - 9:30 pm', costoEnvio: 3.50 },
-  // LIMA
   { id: 'store-lim-1', nombre: 'Mass San Borja Norte', direccion: 'Calle César Morelli 139, San Borja', ciudad: 'Lima', lat: -12.0942, lng: -77.0025, tiempoEstimado: '20 - 25 min', stockDisponibilidad: '98%', horario: '7:00 am - 11:00 pm', costoEnvio: 2.50 },
   { id: 'store-lim-2', nombre: 'Mass Surquillo', direccion: 'Av. Tomás Marsano 455, Surquillo', ciudad: 'Lima', lat: -12.1125, lng: -77.0130, tiempoEstimado: '15 - 20 min', stockDisponibilidad: '97%', horario: '7:00 am - 11:00 pm', costoEnvio: 2.50 },
   { id: 'store-lim-3', nombre: 'Mass Miraflores', direccion: 'Av. Petit Thouars 5210, Miraflores', ciudad: 'Lima', lat: -12.1185, lng: -77.0300, tiempoEstimado: '15 - 20 min', stockDisponibilidad: '96%', horario: '7:00 am - 11:00 pm', costoEnvio: 2.50 },
@@ -31,7 +28,6 @@ export const PRODUCT_CATEGORIES = [
 ];
 
 export const MASS_PRODUCTS = [
-  // ABARROTES
   {
     id: 'prod-101',
     sku: 'BLS-ARR-5K',
@@ -129,7 +125,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://plazavea.vteximg.com.br/arquivos/ids/25707320-450-450/20283060.jpg?v=638121731079200000',
   },
 
-  // LÁCTEOS Y FIAMBRERÍA
   {
     id: 'prod-109',
     sku: 'BLS-LEC-6P',
@@ -203,7 +198,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://media.falabella.com/tottusPE/43002762_111/w=1004,h=1500,fit=pad',
   },
 
-  // BEBIDAS Y LICORES
   {
     id: 'prod-116',
     sku: 'BLS-AGU-2L',
@@ -253,7 +247,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://media.falabella.com/tottusPE/40698785_1/w=1500,h=1500,fit=cover',
   },
 
-  // HOGAR Y LIMPIEZA
   {
     id: 'prod-120',
     sku: 'MSS-DET-2K',
@@ -315,7 +308,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://plazavea.vteximg.com.br/arquivos/ids/29165113-450-450/20408045.jpg?v=638542372131700000',
   },
 
-  // SNACKS Y DESAYUNO
   {
     id: 'prod-125',
     sku: 'BLS-PAP-150',
@@ -353,7 +345,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn8Rp6o2MuUiCAWHbGOgFNo1M9NUv8IPOlEfG6L02AEhmjJ-4OBPVxiR36&s=10',
   },
 
-  // NUEVOS PRODUCTOS ABARROTES TIENDAS MASS
   {
     id: 'prod-128',
     sku: 'BLS-HUE-30',
@@ -451,7 +442,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://plazavea.vteximg.com.br/arquivos/ids/36302920/20193770.jpg?v=639264188342270000',
   },
 
-  // NUEVOS PRODUCTOS LÁCTEOS TIENDAS MASS
   {
     id: 'prod-136',
     sku: 'GLR-LEC-6P',
@@ -501,7 +491,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://plazavea.vteximg.com.br/arquivos/ids/28635987/20325180.jpg?v=638403606568830000',
   },
 
-  // NUEVAS BEBIDAS TIENDAS MASS
   {
     id: 'prod-140',
     sku: 'INK-GAS-15L',
@@ -575,7 +564,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://plazavea.vteximg.com.br/arquivos/ids/34708809/20055169.jpg?v=639149958301330000',
   },
 
-  // NUEVOS PRODUCTOS LIMPIEZA TIENDAS MASS
   {
     id: 'prod-146',
     sku: 'BOR-TOA-2P',
@@ -661,7 +649,6 @@ export const MASS_PRODUCTS = [
     imagen: 'https://plazavea.vteximg.com.br/arquivos/ids/28355591/1920555001.jpg?v=638361610932600000',
   },
 
-  // NUEVOS SNACKS Y DESAYUNO TIENDAS MASS
   {
     id: 'prod-153',
     sku: 'BLS-PAN-500',

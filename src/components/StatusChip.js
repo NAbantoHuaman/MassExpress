@@ -1,4 +1,3 @@
-// src/components/StatusChip.js
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { ORDER_STATUS, PRIORITY_LEVELS, SERVICE_TYPES } from '../models/OrderModel';

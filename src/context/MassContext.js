@@ -1,4 +1,3 @@
-// src/context/MassContext.js
 import React, {
   createContext,
   useContext,
@@ -83,12 +82,6 @@ export const MassProvider = ({ children }) => {
   selectedStoreRef.current = state.selectedStore;
   apiConnectedRef.current = state.apiConnected;
 
-  /**
-   * Sincronización bidireccional en vivo en 1 solo viaje de red:
-   * 1) Descarga el estado consolidado del Backend REST (pedidos, sedes pausadas e inventario).
-   * 2) Sube de forma idempotente cualquier orden creada localmente que aún no exista en el Backend.
-   * 3) Refleja los cambios en React Context y los espeja en SQLite local (expo-sqlite WAL).
-   */
   const refreshOperationalData = useCallback(async targetSedeId => {
     if (syncingRef.current) return { ok: false, busy: true };
     syncingRef.current = true;
@@ -220,7 +213,6 @@ export const MassProvider = ({ children }) => {
     }
   }, []);
 
-  // Carga inicial desde SQLite (esquema de 12 tablas + migración + semilla idempotente) + Sync API
   useEffect(() => {
     let mounted = true;
 
@@ -292,7 +284,6 @@ export const MassProvider = ({ children }) => {
     };
   }, [refreshOperationalData]);
 
-  // Polling ligero incremental cada 1.2s para sincronizar cambios casi al instante
   useEffect(() => {
     if (state.isLoadingInitial) return undefined;
     const timer = setInterval(() => {
@@ -301,7 +292,6 @@ export const MassProvider = ({ children }) => {
     return () => clearInterval(timer);
   }, [state.isLoadingInitial, refreshOperationalData]);
 
-  // Calcula dinámicamente las tiendas Mass ordenadas por cercanía GPS (Haversine)
   const storesByDistance = useMemo(() => {
     const coords = state.user?.coords || { lat: -7.1558, lng: -78.5108 };
     return (state.stores || [])
@@ -312,7 +302,6 @@ export const MassProvider = ({ children }) => {
       .sort((a, b) => a.distanceKm - b.distanceKm);
   }, [state.stores, state.user?.coords]);
 
-  // Calcula el detalle, subtotales y ahorro del carrito actual
   const cartSummary = useMemo(() => {
     let totalCount = 0;
     let subtotal = 0;
@@ -343,7 +332,6 @@ export const MassProvider = ({ children }) => {
     return { totalCount, subtotal, regularSubtotal, totalSavings, detailedItems };
   }, [state.cart, state.products]);
 
-  // Filtra Mis Pedidos para el cliente activo, manteniendo allOrders completo para Operario y Admin
   const scopedState = useMemo(() => {
     const activeUid = state.user?.uid;
     const activePhone = state.user?.telefono;
@@ -360,7 +348,6 @@ export const MassProvider = ({ children }) => {
     };
   }, [state]);
 
-  // Acciones expuestas a las pantallas (actualizan React state al instante y persisten en SQLite + API)
   const loginUser = (payload, passwordForApi = '123456') => {
     const cleanPhone = (payload.telefono || '').trim();
     const matchedUser = state.users.find(u => u.telefono === cleanPhone);
@@ -375,7 +362,6 @@ export const MassProvider = ({ children }) => {
     });
     dbSetActiveSession(activeUid).catch(() => {});
 
-    // Si es personal operativo, sincronizar también la sede asignada como sede activa de consulta
     const staffRole = String(matchedUser?.rol || payload.rol || '').toLowerCase();
     const isStaff =
       staffRole.includes('operario') ||
@@ -622,9 +608,6 @@ export const MassProvider = ({ children }) => {
     }
   };
 
-  // =========================================================================
-  // Acciones Operativas: Operario Multifuncional y Administrador de Sede
-  // =========================================================================
   const toggleOrderChecklistItem = (orderId, productId) => {
     const target = (ordersRef.current || []).find(o => o.id === orderId);
     if (!target || !productId) return;

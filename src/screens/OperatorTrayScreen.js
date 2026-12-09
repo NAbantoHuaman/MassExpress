@@ -1,9 +1,3 @@
-// src/screens/OperatorTrayScreen.js
-// Bandeja Operativa de Sala para el Operario Multifuncional y Supervisor (HU-10 y HU-11):
-// - Recepción en vivo de pedidos pagados de cualquier sede o de la sede asignada
-// - Checklist táctil con barra de avance por SKU en góndola
-// - Validación estricta de código PIN numérico de 4 dígitos para cerrar la entrega
-
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   View,
@@ -38,9 +32,8 @@ export const OperatorTrayScreen = () => {
 
   const allOrders = state.allOrders || state.orders || [];
 
-  // Por defecto mostramos "Todas" con conteo por sede para que cualquier pedido recién creado sea visible de inmediato
   const [selectedSedeFilter, setSelectedSedeFilter] = useState('ALL');
-  const [tabFilter, setTabFilter] = useState('active'); // 'active' | 'done'
+  const [tabFilter, setTabFilter] = useState('active');
   const [pinInputs, setPinInputs] = useState({});
   const [pinErrors, setPinErrors] = useState({});
   const [deliveredModalOrder, setDeliveredModalOrder] = useState(null);
@@ -145,7 +138,6 @@ export const OperatorTrayScreen = () => {
 
   return (
     <View style={styles.container}>
-      {/* Cabecera Operativa Corporativa */}
       <GradientView colors={GRADIENTS.hero} style={styles.header}>
         <View style={styles.headerTop}>
           <View style={{ flex: 1 }}>
@@ -168,7 +160,6 @@ export const OperatorTrayScreen = () => {
           </TouchableOpacity>
         </View>
 
-        {/* Filtro Rápido por Sede con Conteo Activo */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -209,7 +200,6 @@ export const OperatorTrayScreen = () => {
         </ScrollView>
       </GradientView>
 
-      {/* Franja de Contadores Operativos en Vivo */}
       <View style={styles.summaryStrip}>
         <View style={[styles.summaryBox, SHADOWS.card]}>
           <Text style={styles.summaryLabel}>POR ARMAR</Text>
@@ -225,7 +215,6 @@ export const OperatorTrayScreen = () => {
         </View>
       </View>
 
-      {/* Pestañas: En Cola vs Historial Cerrado */}
       <View style={styles.tabsWrapper}>
         <TouchableOpacity
           style={[styles.tabBtn, tabFilter === 'active' && [styles.tabBtnActive, SHADOWS.card]]}
@@ -292,7 +281,6 @@ export const OperatorTrayScreen = () => {
 
             return (
               <View key={order.id} style={[styles.orderCard, SHADOWS.card]}>
-                {/* Encabezado de Orden */}
                 <View style={styles.cardTopBar}>
                   <View style={styles.codeRow}>
                     <Text style={styles.orderCode}>#{order.id}</Text>
@@ -307,7 +295,6 @@ export const OperatorTrayScreen = () => {
                   <StatusChip status={order.estado} serviceType={order.tipoServicio} />
                 </View>
 
-                {/* Ficha Operativa del Pedido */}
                 <View style={styles.metaBox}>
                   <View style={styles.metaLine}>
                     <View
@@ -365,7 +352,6 @@ export const OperatorTrayScreen = () => {
                   </View>
                 </View>
 
-                {/* Paso 1: Checklist de retiro de productos en góndola (HU-10) */}
                 <View style={styles.checklistSection}>
                   <View style={styles.checklistHeader}>
                     <Text style={styles.sectionSubtitle}>
@@ -461,7 +447,6 @@ export const OperatorTrayScreen = () => {
                   )}
                 </View>
 
-                {/* Paso 2: Cierre de entrega diferenciado entre Recojo en Tienda (PIN en ventanilla) vs Delivery (confirmación con repartidor en domicilio) */}
                 {order.estado === ORDER_STATUS.FINALIZADO ? (
                   <View style={styles.deliveredStamp}>
                     <MassIcon name="check-circle" size={16} color="#15803D" />
@@ -571,7 +556,6 @@ export const OperatorTrayScreen = () => {
         )}
       </ScrollView>
 
-      {/* Modal de Confirmación de Cierre por PIN */}
       <Modal
         visible={Boolean(deliveredModalOrder)}
         transparent

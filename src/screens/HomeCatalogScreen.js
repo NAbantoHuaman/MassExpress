@@ -1,4 +1,3 @@
-// src/screens/HomeCatalogScreen.js
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   View,
@@ -44,7 +43,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
     state.user?.direccionActual || 'Jr. Del Comercio 450, Cajamarca'
   );
 
-  // Debounce para el buscador (evita re-renders pesados en cada pulsación rápida)
   useEffect(() => {
     const handler = setTimeout(() => {
       setSearchQuery(rawSearchQuery);
@@ -90,7 +88,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
     setGpsModalVisible(false);
   };
 
-  // Obtención de GPS real mediante expo-location
   const handleGetCurrentLocation = async () => {
     setLocatingGps(true);
     try {
@@ -131,7 +128,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
           coords,
         });
 
-        // La lista storesByDistance se re-ordena automáticamente por cercanía
         Alert.alert('Ubicación actualizada', `Ubicación fijada en: ${newAddress}`);
       }
     } catch (err) {
@@ -146,7 +142,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
 
   return (
     <View style={styles.container}>
-      {/* Cabecera compacta de 2 filas */}
       <GradientView colors={GRADIENTS.hero} style={styles.header}>
         <View style={styles.headerTopRow}>
           <TouchableOpacity
@@ -185,7 +180,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
           </TouchableOpacity>
         </View>
 
-        {/* Buscador de Productos en Sede */}
         <View style={styles.searchBox}>
           <MassIcon name="search" size={16} color={COLORS.textMuted} />
           <TextInput
@@ -208,7 +202,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
         </View>
       </GradientView>
 
-      {/* Catálogo Virtualizado con FlatList */}
       <FlatList
         data={filteredProducts}
         keyExtractor={item => item.id}
@@ -242,7 +235,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
               </View>
             )}
 
-            {/* Banner Promocional Tiendas Mass */}
             <GradientView
               colors={GRADIENTS.yellow}
               start={{ x: 0, y: 0 }}
@@ -260,7 +252,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
               </View>
             </GradientView>
 
-            {/* Filtros de Categoría con Iconografía */}
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -286,7 +277,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
               })}
             </ScrollView>
 
-            {/* Encabezado de Grilla */}
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Productos</Text>
               <Text style={styles.sectionCount}>{filteredProducts.length} productos</Text>
@@ -321,7 +311,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
         )}
       />
 
-      {/* Barra Flotante de Carrito */}
       {cartSummary.totalCount > 0 && (
         <View style={[styles.floatingCartWrapper, SHADOWS.floating]}>
           <TouchableOpacity
@@ -349,7 +338,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
         </View>
       )}
 
-      {/* Modal de Detalle de Producto */}
       <Modal
         visible={!!selectedProduct}
         transparent
@@ -469,7 +457,6 @@ export const HomeCatalogScreen = ({ onNavigateCheckout }) => {
         </View>
       </Modal>
 
-      {/* Modal GPS: Selección de Sede Mass */}
       <Modal
         visible={gpsModalVisible}
         transparent

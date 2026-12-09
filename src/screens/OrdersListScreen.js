@@ -1,4 +1,3 @@
-// src/screens/OrdersListScreen.js
 import React, { useState, useMemo } from 'react';
 import {
   View,
@@ -61,7 +60,6 @@ export const OrdersListScreen = ({ onSelectOrder, onNavigateCreate }) => {
 
   return (
     <View style={styles.container}>
-      {/* Cabecera de Gestión CRUD */}
       <GradientView colors={GRADIENTS.hero} style={styles.header}>
         <HeroDecor />
         <View style={styles.titleRow}>
@@ -77,7 +75,6 @@ export const OrdersListScreen = ({ onSelectOrder, onNavigateCreate }) => {
           </TouchableOpacity>
         </View>
 
-        {/* Buscador de Solicitudes */}
         <View style={styles.searchBar}>
           <MassIcon name="search" size={16} color={COLORS.textMuted} />
           <TextInput
@@ -96,7 +93,6 @@ export const OrdersListScreen = ({ onSelectOrder, onNavigateCreate }) => {
           )}
         </View>
 
-        {/* Chips de Filtro por Estado con Contador (con scroll horizontal) */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -119,7 +115,6 @@ export const OrdersListScreen = ({ onSelectOrder, onNavigateCreate }) => {
         </ScrollView>
       </GradientView>
 
-      {/* Listado de Tarjetas */}
       <FlatList
         data={filteredOrders}
         keyExtractor={item => item.id}

@@ -1,9 +1,3 @@
-// src/screens/StoreInventoryScreen.js
-// Módulo Operativo de Inventario en Sala y Reposición de Góndola
-// Exclusivo para Operario Multifuncional y Administrador de Sede (sin carrito ni compras de cliente).
-// Cualquier reposición (+10 jaba), baja por merma (-1) o arqueo físico impacta en tiempo real
-// el catálogo del Cliente, SQLite local y el Backend API REST.
-
 import React, { useState, useMemo } from 'react';
 import {
   View,
@@ -43,11 +37,10 @@ export const StoreInventoryScreen = () => {
     (state.stores || []).find(s => s.id === activeSedeId) || state.stores?.[0] || null;
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterMode, setFilterMode] = useState('ALL'); // 'ALL' | 'LOW' | 'OUT' | categoryId
+  const [filterMode, setFilterMode] = useState('ALL');
   const [syncing, setSyncing] = useState(false);
   const [imgErrors, setImgErrors] = useState({});
 
-  // Modal de Conteo Físico / Arqueo de Góndola
   const [auditProduct, setAuditProduct] = useState(null);
   const [exactCountInput, setExactCountInput] = useState('');
   const [auditReason, setAuditReason] = useState(STOCK_REASONS[0]);
@@ -145,7 +138,6 @@ export const StoreInventoryScreen = () => {
     return (
       <View style={[styles.skuCard, SHADOWS.card, isOut && styles.skuCardOut]}>
         <View style={styles.skuTopRow}>
-          {/* Miniatura del SKU */}
           <View style={styles.thumbBox}>
             {item.imagen && !imgErrors[item.id] ? (
               <Image
@@ -159,7 +151,6 @@ export const StoreInventoryScreen = () => {
             )}
           </View>
 
-          {/* Datos Maestros del SKU */}
           <View style={{ flex: 1 }}>
             <View style={styles.skuMetaRow}>
               <View style={styles.skuCodePill}>
@@ -183,7 +174,6 @@ export const StoreInventoryScreen = () => {
               <Text style={styles.shelfPrice}>S/ {Number(item.precio).toFixed(2)}</Text>
             </View>
 
-            {/* Barra de Nivel en Góndola */}
             <View style={styles.levelTrack}>
               <View
                 style={[
@@ -195,7 +185,6 @@ export const StoreInventoryScreen = () => {
           </View>
         </View>
 
-        {/* Controles Operativos de Sala (Sin Carrito de Compras) */}
         <View style={styles.opsFooter}>
           <View style={styles.stockCounterBox}>
             <Text style={styles.stockCounterCaption}>EN TIENDA</Text>
@@ -239,7 +228,6 @@ export const StoreInventoryScreen = () => {
 
   return (
     <View style={styles.container}>
-      {/* Cabecera Operativa de Almacén y Góndola */}
       <GradientView colors={GRADIENTS.hero} style={styles.header}>
         <View style={styles.headerTopRow}>
           <View style={{ flex: 1 }}>
@@ -262,7 +250,6 @@ export const StoreInventoryScreen = () => {
           </TouchableOpacity>
         </View>
 
-        {/* Selector de Sede Operativa */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -288,7 +275,6 @@ export const StoreInventoryScreen = () => {
           })}
         </ScrollView>
 
-        {/* Buscador Técnico por SKU / Marca / Producto */}
         <View style={styles.searchBar}>
           <MassIcon name="search" size={16} color={COLORS.textMuted} />
           <TextInput
@@ -315,7 +301,6 @@ export const StoreInventoryScreen = () => {
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <View style={styles.headerWidgets}>
-            {/* Resumen Numérico de Existencias */}
             <View style={styles.kpiStrip}>
               <View style={[styles.kpiBox, SHADOWS.card]}>
                 <Text style={styles.kpiLabel}>PRODUCTOS</Text>
@@ -348,7 +333,6 @@ export const StoreInventoryScreen = () => {
               </View>
             </View>
 
-            {/* Confirmación instantánea del último ajuste */}
             {lastAdjustedBanner ? (
               <View style={styles.feedbackBanner}>
                 <MassIcon name="check-circle" size={15} color="#15803D" />
@@ -361,7 +345,6 @@ export const StoreInventoryScreen = () => {
               </View>
             ) : null}
 
-            {/* Filtros Operativos */}
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -412,7 +395,6 @@ export const StoreInventoryScreen = () => {
         }
       />
 
-      {/* Modal de Conteo Físico / Arqueo de Góndola */}
       <Modal
         visible={Boolean(auditProduct)}
         transparent
@@ -447,7 +429,6 @@ export const StoreInventoryScreen = () => {
                   placeholder="0"
                 />
 
-                {/* Atajos rápidos de almacén */}
                 <View style={styles.presetRow}>
                   {[
                     { label: 'Agotado (0)', val: 0 },

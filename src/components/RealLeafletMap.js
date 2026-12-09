@@ -1,4 +1,3 @@
-// src/components/RealLeafletMap.js
 import React, { useMemo, useRef, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
@@ -6,7 +5,7 @@ import { ORDER_STATUS } from '../models/OrderModel';
 import { COLORS } from '../utils/theme';
 
 export const RealLeafletMap = ({
-  mode = 'tracking', // 'tracking' | 'picker'
+  mode = 'tracking',
   isPickup = false,
   flat = false,
   storeCoords = { lat: -7.1592, lng: -78.5146 },
@@ -20,7 +19,6 @@ export const RealLeafletMap = ({
   const initialStatusRef = useRef(orderStatus);
   initialStatusRef.current = orderStatus;
 
-  // Sincroniza el cambio de estado sin recargar el WebView (tanto Delivery como Recojo)
   useEffect(() => {
     if (webviewRef.current && mode === 'tracking') {
       webviewRef.current.injectJavaScript(
@@ -241,7 +239,6 @@ export const RealLeafletMap = ({
               return;
             }
 
-            // EN_ATENCION: Inicia recorrido animado de la moto hacia la dirección
             motoMarker.setIcon(motoIcon);
             let idx = 0;
             animInterval = setInterval(() => {

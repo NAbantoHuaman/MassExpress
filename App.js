@@ -1,4 +1,3 @@
-// App.js
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   StatusBar,
@@ -67,7 +66,6 @@ const MainNavigator = () => {
     setCurrentRoute('detail');
   }, []);
 
-  // Restaurar ruta inicial según el rol una vez que SQLite termina de cargar la sesión
   useEffect(() => {
     if (!state.isLoadingInitial && !hasHydratedRoute) {
       setHasHydratedRoute(true);
@@ -81,7 +79,6 @@ const MainNavigator = () => {
     }
   }, [state.isLoadingInitial, state.isAuthenticated, state.user?.rol, hasHydratedRoute]);
 
-  // Proteger separación estricta de rutas entre Cliente vs Personal Operativo (Operario / Admin)
   useEffect(() => {
     if (state.isLoadingInitial) return;
 
@@ -106,7 +103,6 @@ const MainNavigator = () => {
     }
   }, [state.isLoadingInitial, state.isAuthenticated, state.user?.rol, isStaff, isAdmin, isOperario, currentRoute]);
 
-  // Manejo nativo de botón atrás en Android
   useEffect(() => {
     const defaultRoleRoute = getDefaultRouteForRole(state.user?.rol);
     const handleHardwareBack = () => {
@@ -208,7 +204,6 @@ const MainNavigator = () => {
     <View style={[styles.appWrapper, { paddingTop: insets.top, backgroundColor: topStatusBg }]}>
       <StatusBar backgroundColor={topStatusBg} barStyle="light-content" />
       <View style={styles.screenArea}>
-        {/* Vistas Operativas exclusivas para Administrador y Operario */}
         {currentRoute === 'admin' && isAdmin && (
           <AdminDashboardScreen
             onOpenOperatorTray={() => setCurrentRoute('operator')}
@@ -224,7 +219,6 @@ const MainNavigator = () => {
           />
         )}
 
-        {/* Vistas de Compra exclusivas para Cliente */}
         {currentRoute === 'home' && !isStaff && (
           <HomeCatalogScreen
             onNavigateCheckout={() => setCurrentRoute('checkout')}
@@ -254,7 +248,6 @@ const MainNavigator = () => {
         )}
       </View>
 
-      {/* Barra de Navegación Inferior Corporativa con Insets de SafeArea */}
       <View
         style={[
           styles.bottomTabBar,

@@ -1,4 +1,3 @@
-// src/components/OrderCard.js
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { ORDER_STATUS, SERVICE_TYPES } from '../models/OrderModel';
@@ -18,7 +17,6 @@ export const OrderCard = ({ order, onPress }) => {
       style={[styles.card, SHADOWS.card, isActiveOrder && styles.cardActive]}
       activeOpacity={0.88}
       onPress={() => onPress(order)}>
-      {/* Cabecera de la tarjeta */}
       <View style={styles.headerRow}>
         <View style={styles.serviceIdentity}>
           <View style={styles.serviceIconBox}>
@@ -41,7 +39,6 @@ export const OrderCard = ({ order, onPress }) => {
         <StatusChip status={order.estado} serviceType={order.tipoServicio} />
       </View>
 
-      {/* Resumen limpio de tienda, dirección y productos */}
       <View style={styles.detailsBox}>
         <View style={styles.detailRow}>
           <MassIcon name="store" size={14} color={COLORS.massBlue} />
@@ -67,7 +64,6 @@ export const OrderCard = ({ order, onPress }) => {
         ) : null}
       </View>
 
-      {/* Pie de tarjeta con total y llamada a la acción */}
       <View style={styles.footerRow}>
         <View>
           <Text style={styles.paymentLabel}>{order.metodoPago}</Text>

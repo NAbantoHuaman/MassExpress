@@ -1,4 +1,3 @@
-// src/database/massDb.js
 import * as SQLite from 'expo-sqlite';
 import {
   INITIAL_USERS,
@@ -21,10 +20,6 @@ let dbInstance = null;
 let dbOpeningPromise = null;
 let writeChain = Promise.resolve();
 
-/**
- * Serializa todas las operaciones de escritura para evitar conflictos de transacciones
- * concurrentes en SQLite ante toques rápidos o confirmaciones de compra.
- */
 const enqueueWrite = task => {
   const next = writeChain.then(
     () => task(),
@@ -34,9 +29,6 @@ const enqueueWrite = task => {
   return next;
 };
 
-/**
- * Devuelve una conexión singleton a la base de datos SQLite local.
- */
 export const getDb = async () => {
   if (dbInstance) {
     return dbInstance;
@@ -230,9 +222,6 @@ const buildSerieNumero = orderId => {
   return `B001-${String(Number.isNaN(num) ? 1 : num).padStart(6, '0')}`;
 };
 
-/**
- * Migración segura de columnas nuevas sobre bases de datos existentes en dispositivos previos.
- */
 const runSchemaMigrations = async db => {
   const storeCols = await db.getAllAsync('PRAGMA table_info(stores)');
   if (!storeCols.some(c => c.name === 'costo_envio')) {
@@ -291,9 +280,6 @@ const runSchemaMigrations = async db => {
   }
 };
 
-/**
- * Semilla idempotente para entidades maestras (sedes, categorías y catálogo de productos).
- */
 const seedCatalogIfNeeded = async db => {
   const catalogSeededRow = await db.getFirstAsync(
     "SELECT value FROM app_session WHERE key = 'seeded_catalog_v1'"
@@ -476,10 +462,6 @@ const seedInitialDataIfNeeded = async db => {
   });
 };
 
-/**
- * Semilla/backfill idempotente v2: pobla repartidores, tarifa por sede,
- * pagos, historial de estados y regulariza precios regulares en ítems previos.
- */
 const seedOperationsV2IfNeeded = async db => {
   const opsSeededRow = await db.getFirstAsync(
     "SELECT value FROM app_session WHERE key = 'seeded_ops_v2'"
@@ -625,10 +607,6 @@ const seedOperationsV2IfNeeded = async db => {
   });
 };
 
-/**
- * Semilla idempotente v3: asegura cuentas de Operario y Administrador,
- * normaliza los códigos PIN a 4 dígitos numéricos y carga pedidos activos para la bandeja de sala.
- */
 const seedStaffAndStoreOpsV3IfNeeded = async db => {
   const v3Row = await db.getFirstAsync(
     "SELECT value FROM app_session WHERE key = 'seeded_staff_v3'"
@@ -659,7 +637,6 @@ const seedStaffAndStoreOpsV3IfNeeded = async db => {
       );
     }
 
-    // Sembrar las órdenes activas MASS-106 y MASS-105 si no existían aún
     for (const order of INITIAL_ORDERS) {
       const exists = await db.getFirstAsync('SELECT id FROM orders WHERE id = ?', [order.id]);
       if (!exists) {
@@ -740,7 +717,6 @@ const seedStaffAndStoreOpsV3IfNeeded = async db => {
       }
     }
 
-    // Normalizar cualquier PIN antiguo al formato estricto de 4 dígitos
     const allOrd = await db.getAllAsync('SELECT id, pickup_pin FROM orders');
     for (const r of allOrd) {
       const cleanPin = normalizePin4(r.pickup_pin, r.id);
@@ -755,10 +731,6 @@ const seedStaffAndStoreOpsV3IfNeeded = async db => {
   });
 };
 
-/**
- * Limpieza idempotente v4: elimina únicamente los 5 pedidos mock heredados
- * (MASS-102..MASS-106 con sus fechas fijas de semilla) en instalaciones previas.
- */
 const cleanupLegacyMockOrdersV4IfNeeded = async db => {
   const v4Row = await db.getFirstAsync(
     "SELECT value FROM app_session WHERE key = 'cleaned_mock_orders_v4'"
@@ -785,9 +757,6 @@ const cleanupLegacyMockOrdersV4IfNeeded = async db => {
   });
 };
 
-/**
- * Respaldo seguro solo si SQLite fallara al abrirse, manteniendo mockData aislado aquí.
- */
 export const getFallbackAppState = () => ({
   stores: MASS_STORES,
   categories: PRODUCT_CATEGORIES,
@@ -822,10 +791,6 @@ export const getFallbackAppState = () => ({
   cart: {},
 });
 
-/**
- * Inicializa el esquema SQLite (12 tablas), ejecuta migraciones y semillas idempotentes,
- * y devuelve todo el estado persistido en el formato esperado por el reducer.
- */
 export const initAndLoadAppState = () =>
   enqueueWrite(async () => {
     const db = await getDb();

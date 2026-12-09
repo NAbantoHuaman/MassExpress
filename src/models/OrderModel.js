@@ -1,10 +1,8 @@
-// src/models/OrderModel.js
-
 export const ORDER_STATUS = {
-  PENDIENTE: 'PENDIENTE',       // Recibido en Tienda Mass (Operario alistando pedido)
-  EN_ATENCION: 'EN_ATENCION',   // En ruta con motorizado / Listo en ventanilla
-  FINALIZADO: 'FINALIZADO',     // Entregado al cliente con código de validación
-  CANCELADO: 'CANCELADO',       // Cancelado por el usuario o tienda
+  PENDIENTE: 'PENDIENTE',
+  EN_ATENCION: 'EN_ATENCION',
+  FINALIZADO: 'FINALIZADO',
+  CANCELADO: 'CANCELADO',
 };
 
 export const SERVICE_TYPES = {
@@ -13,8 +11,8 @@ export const SERVICE_TYPES = {
 };
 
 export const PRIORITY_LEVELS = {
-  ALTA: 'ALTA',     // Despacho Turbo 15 min
-  NORMAL: 'NORMAL', // Despacho Estándar
+  ALTA: 'ALTA',
+  NORMAL: 'NORMAL',
 };
 
 export const USER_ROLES = {
@@ -29,10 +27,6 @@ export const PAYMENT_METHODS = {
   CARD: 'Tarjeta Visa / Mastercard',
 };
 
-/**
- * Genera o normaliza un código PIN numérico estricto de 4 dígitos
- * para validar entregas de Recojo en Tienda y Delivery Express.
- */
 export const generatePickupPin = seedOrderId => {
   if (seedOrderId && /^\d{4}$/.test(String(seedOrderId))) {
     return String(seedOrderId);
@@ -63,9 +57,6 @@ export const generateOperationCode = metodoPago => {
   return `${prefix}-${digits}`;
 };
 
-/**
- * Crea una instancia estandarizada de Solicitud/Pedido con relaciones reales de BD
- */
 export const createOrderEntity = ({
   id,
   uid,
@@ -97,7 +88,6 @@ export const createOrderEntity = ({
   checkedItems: Array.isArray(checkedItems) ? checkedItems : [],
   clienteNombre: clienteNombre.trim(),
   telefono: telefono.trim(),
-  // Compatibilidad explícita con esquema de rúbrica y negocio MassExpress
   cliente: clienteNombre.trim(),
   tipoServicio,
   prioridad,
